@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (large / raw datasets shouldn't live in git)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Trained models (large binary artifacts)
+models/*
+!models/.gitkeep
+!models/classic_model.joblib
+
+# HuggingFace / transformer checkpoints
+*.bin
+*.safetensors
+checkpoints/
+runs/
+wandb/
+
+# OS / IDE
+.DS_Store
+.vscode/settings.json
+.idea/
+
+# Env
+.env

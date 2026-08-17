@@ -1,0 +1,20 @@
+# GPU training image. Based on an official PyTorch image that already ships
+# a CUDA-enabled torch build - do NOT `pip install torch` separately here,
+# it would risk overwriting this with a mismatched or CPU-only build.
+#
+# CUDA 12.1 works with RTX 30-series (Ampere) and newer cards. If you're on
+# an older/newer GPU and see a CUDA compatibility error, check
+# https://hub.docker.com/r/pytorch/pytorch/tags for a build matching your
+# driver's CUDA version.
+
+FROM pytorch/pytorch:2.2.2-cuda12.1-cudnn8-runtime
+
+WORKDIR /app
+
+COPY requirements-train.txt .
+RUN pip install --no-cache-dir -r requirements-train.txt
+
+COPY src/ src/
+
+# No default CMD - docker-compose.yml specifies which script to run
+# (data_prep / train_classic / train_transformer) per invocation.

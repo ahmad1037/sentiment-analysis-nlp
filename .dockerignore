@@ -1,0 +1,33 @@
+# Local environments
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Git
+.git/
+.github/
+
+# Data and models are mounted as volumes, not baked into images
+data/raw/*
+data/processed/*
+models/*
+!models/.gitkeep
+
+# Notebooks and docs aren't needed inside containers
+notebooks/
+docs/
+images/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Misc
+*.md
+!README.md
+tests/
+.pytest_cache/

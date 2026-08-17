@@ -1,0 +1,14 @@
+# Dependencies for the training image only.
+# torch is NOT listed here on purpose - Dockerfile.train uses an official
+# pytorch/pytorch base image that already ships a CUDA-enabled torch build
+# matched to the image's CUDA version. Installing torch again here would
+# risk silently overwriting that with a mismatched/CPU build.
+
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+joblib>=1.3
+datasets>=2.18
+transformers>=4.38
+accelerate>=0.27
+evaluate>=0.4

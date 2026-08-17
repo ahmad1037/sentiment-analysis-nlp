@@ -1,0 +1,35 @@
+services:
+  # Streamlit demo app - CPU only, reads model artifacts from ./models.
+  # Run: docker compose up app
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    restart: unless-stopped
+
+  # GPU training service - one-off jobs, not long-running.
+  # Requires the NVIDIA Container Toolkit (see README for setup).
+  # This service is never started by a plain `docker compose up` - only
+  # by explicitly naming it, e.g.:
+  #   docker compose run --rm train python -m src.data_prep
+  #   docker compose run --rm train python -m src.train_classic
+  #   docker compose run --rm train python -m src.train_transformer --epochs 4 --batch_size 32
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

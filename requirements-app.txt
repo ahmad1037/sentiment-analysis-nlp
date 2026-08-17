@@ -1,0 +1,11 @@
+# Dependencies for the Streamlit app image only.
+# torch is installed separately in Dockerfile.app using the CPU-only wheel index
+# (avoids pulling in a multi-GB CUDA build that the app never uses for inference).
+
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+joblib>=1.3
+transformers>=4.38
+streamlit>=1.32
+plotly>=5.19
