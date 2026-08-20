@@ -145,8 +145,8 @@ docker compose build train   # after changing src/ training scripts
 
 | Model | Test Macro-F1 | Test Accuracy | Inference latency (CPU) |
 |---|---|---|---|
-| TF-IDF + Logistic Regression / SVM | *fill in after training* | *fill in* | ~5ms |
-| Fine-tuned DistilBERT | *fill in after training* | *fill in* | ~20ms |
+| TF-IDF + Logistic Regression / SVM | *0.664* | *0.693* | ~50s |
+| Fine-tuned DistilBERT | *0.821* | *0.839* | ~1200s |
 
 Metrics are auto-saved to `models/classic_metrics.json` and `models/transformer_metrics.json` after training — copy the real numbers in here once you've run the pipeline. Don't skip this: **recruiters trust a README with real, specific numbers far more than vague claims.**
 

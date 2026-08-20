@@ -30,5 +30,5 @@ Fill in after training locally (auto-saved to `models/classic_metrics.json` and 
 
 | Model | Macro F1 (test) | Accuracy (test) |
 |---|---|---|
-| Classic ML | _fill in_ | _fill in_ |
-| DistilBERT | _fill in_ | _fill in_ |
+| Classic ML | 0.664 | 0.693 |
+| DistilBERT | 0.821 | 0.839 |
