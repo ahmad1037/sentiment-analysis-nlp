@@ -4,10 +4,8 @@ End-to-end NLP project that classifies financial news sentences as **positive**,
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![CI](https://github.com/YOUR_USERNAME/sentiment-analysis-nlp/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/ahmad1037/sentiment-analysis-nlp/actions/workflows/ci.yml/badge.svg)
 ![Streamlit](https://img.shields.io/badge/demo-streamlit-ff4b4b)
-
-> Replace `YOUR_USERNAME` above once this is pushed to your own GitHub account so the CI badge resolves correctly.
 
 ---
 
@@ -25,8 +23,7 @@ It's built to demonstrate the full skill set a remote AI/ML role actually needs:
 
 ## 🖼️ Demo
 
-![App screenshot placeholder](images/demo_screenshot.png)
-*Run the app locally (`streamlit run app/streamlit_app.py`) and replace this with your own screenshot or GIF.*
+![App screenshot placeholder](images/demo-screenshot.png)
 
 ## 🏗️ Architecture
 
@@ -44,8 +41,6 @@ flowchart LR
 ## 📊 Dataset
 
 **Financial PhraseBank** (Malo et al., 2014) — ~5,000 sentences from English financial news, labeled positive / neutral / negative by 16 annotators with finance/business backgrounds, based on likely stock price impact. Loaded automatically via Hugging Face `datasets` from [`atrost/financial_phrasebank`](https://huggingface.co/datasets/atrost/financial_phrasebank), a Parquet-native mirror of the `sentences_50agree` subset, pre-split 64/16/20 (train/val/test) following the FinBERT paper. (The original `financial_phrasebank` repo relies on a loading script that `datasets>=4.0` no longer supports, so this mirror is used instead.)
-
-> Malo, P., Sinha, A., Korhonen, P., Wallenius, J., & Takala, P. (2014). *Good debt or bad debt: Detecting semantic orientations in economic texts.* Journal of the Association for Information Science and Technology.
 
 ## 📁 Project structure
 
